@@ -12,7 +12,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import ezdxf
-from build123d import ExportDXF, LineType, Vector, import_step
+from build123d import Edge, ExportDXF, GeomType, LineType, Plane, Vector, import_step
 from ezdxf import bbox, zoom
 from ezdxf.addons.drawing import Frontend, RenderContext, config, layout, svg
 from ezdxf.math import BoundingBox2d
@@ -25,6 +25,8 @@ PREFERRED_SCALES = (10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01)
 # 以下均为本工具排版的示例假设，不声称是标准图框或标题栏尺寸。
 MARGIN, TITLE_WIDTH, TITLE_HEIGHT = 10, 170, 40
 PADDING, GAP, DIM_OFFSET = 18, 24, 8
+# 纸面中心线超出轮廓的长度，状态：示例假设，不作为标准表值引用。
+CENTER_OVERSHOOT = 3
 FONT = "NotoSansCJK-Regular.ttc"
 VIEW_DIRECTIONS = {
     "主视图": ((0, -1, 0), (0, 0, 1)),
@@ -133,7 +135,15 @@ def draw(args):
     # 0.5/0.25 mm 是任务指定线宽（用户输入），非标准表的自动选值。
     exporter.add_layer("粗实线", line_weight=0.5)
     exporter.add_layer("虚线", line_weight=0.25, line_type=LineType.DASHED)
+    exporter.add_layer("细点画线", line_weight=0.25, line_type=LineType.DASHDOT)
     center = bounds.center()
+    circles = [edge for edge in part.edges() if edge.geom_type == GeomType.CIRCLE]
+    cylinders = []
+    for face in part.faces():
+        if face.geom_type == GeomType.CYLINDER:
+            axis = face.axis_of_rotation
+            axial_bounds = Plane(origin=axis.position, z_dir=axis.direction).to_local_coords(face).bounding_box()
+            cylinders.append((axis, axial_bounds.min.Z, axial_bounds.max.Z))
     view_counts = []
     for name, (direction, up) in VIEW_DIRECTIONS.items():
         visible, hidden = part.project_to_viewport(
@@ -147,7 +157,46 @@ def draw(args):
         offset = Vector(x - projected.min.X, y - projected.min.Y, 0)
         exporter.add_shape([edge.translate(offset) for edge in hidden], "虚线")
         exporter.add_shape([edge.translate(offset) for edge in visible], "粗实线")
-        view_counts.append((name, len(edges)))
+        # 与 HLR 相同的纸面坐标基；观察点与包围盒中心只相差视向距离。
+        normal, up_vector = Vector(direction), Vector(up)
+        view_plane = Plane(origin=center, x_dir=up_vector.cross(normal), z_dir=normal)
+        overshoot = CENTER_OVERSHOOT / scale
+        candidates = []
+        for edge in circles:
+            if abs(abs(edge.normal().dot(normal)) - 1) < 1e-6:
+                p = view_plane.to_local_coords(edge.arc_center)
+                p = Vector(p.X, p.Y, 0) + offset
+                for delta in (Vector(edge.radius + overshoot, 0, 0),
+                              Vector(0, edge.radius + overshoot, 0)):
+                    candidates.append((p - delta, p + delta))
+        for axis, low, high in cylinders:
+            if abs(axis.direction.dot(normal)) < 1e-6:
+                points = [view_plane.to_local_coords(axis.position + axis.direction * t)
+                          for t in (low - overshoot, high + overshoot)]
+                candidates.append(tuple(Vector(p.X, p.Y, 0) + offset for p in points))
+        # 按纸面直线归类并合并重叠区间：同心圆、同轴台阶和重复边只出一条线。
+        spans = {}
+        for p1, p2 in candidates:
+            tangent = (p2 - p1).normalized()
+            if tangent.X < -1e-6 or (abs(tangent.X) < 1e-6 and tangent.Y < 0):
+                tangent = -tangent
+            perpendicular = Vector(-tangent.Y, tangent.X, 0)
+            distance = p1.dot(perpendicular)
+            key = tuple(round(v, 6) for v in (tangent.X, tangent.Y, distance))
+            _, _, intervals = spans.setdefault(key, (tangent, perpendicular * distance, []))
+            intervals.append(sorted((p1.dot(tangent), p2.dot(tangent))))
+        center_lines = []
+        for tangent, origin, intervals in spans.values():
+            merged = []
+            for low, high in sorted(intervals):
+                if merged and low <= merged[-1][1] + 1e-6:
+                    merged[-1][1] = max(merged[-1][1], high)
+                else:
+                    merged.append([low, high])
+            center_lines.extend(Edge.make_line(origin + tangent * low, origin + tangent * high)
+                                for low, high in merged)
+        exporter.add_shape(center_lines, "细点画线")
+        view_counts.append((name, len(edges) + len(center_lines)))
     stream = BytesIO()
     exporter.write(stream)
     doc = ezdxf.read(StringIO(stream.getvalue().decode("utf-8")))
@@ -161,6 +210,8 @@ def draw(args):
         doc.layers.add(name, lineweight=weight)
     # 示例假设：纸面实线段3mm、间隔1.5mm；避免内置长线段掩盖短隐藏边。
     doc.linetypes.get("DASHED").setup_pattern([4.5, 3, -1.5])
+    # 纸面长划6mm、短划0.25mm、间隙各1mm，状态：示例假设。
+    doc.linetypes.get("DASHDOT").setup_pattern([8.25, 6, -1, 0.25, -1])
     # 随打印比例反向缩放，纸面虚线节距保持不变。
     doc.header["$LTSCALE"] = 1 / scale
     doc.header["$LWDISPLAY"] = True

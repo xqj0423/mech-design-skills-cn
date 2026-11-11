@@ -90,6 +90,68 @@ def test_blind_hole_has_internal_hidden_edges(tmp_path):
     assert sorted({round(e.dxf.start.x - lx, 6) for e in left_internal}) == [30 - 6 - 5, 30 - 6 + 5]
 
 
+def test_through_hole_top_center_cross(tmp_path):
+    step = tmp_path / "hole.step"
+    export_step(Box(80, 60, 40) - Pos(10, 6, 0) * Cylinder(5, 50), step)
+    output = tmp_path / "hole"
+    result = draw(parse_args([str(step), "-o", str(output), "--scale", "1:2",
+                             "--name", "通孔件", "--material", "示例材料", "--drawing-no", "HOLE"]))
+    doc = ezdxf.readfile(str(output) + ".dxf")
+    lines = [e for e in doc.groups.get("俯视图") if e.dxf.layer == "细点画线"]
+    assert len(lines) == 2
+    x, y, _, _ = result.views["俯视图"]
+    # 俯视纸面+X/+Y：孔中心=(80/2+10,60/2+6)=(50,36)。
+    # 1:2时纸面3mm对应实长6mm；十字半长=半径5+3*2=11。
+    expected = [(50 - 11, 36, 50 + 11, 36), (50, 36 - 11, 50, 36 + 11)]
+    actual = sorted((e.dxf.start.x - x, e.dxf.start.y - y,
+                     e.dxf.end.x - x, e.dxf.end.y - y) for e in lines)
+    for measured, hand_computed in zip(actual, expected):
+        assert measured == pytest.approx(hand_computed)
+    assert all(e.dxftype() == "LINE" for e in lines)
+    assert doc.layers.get("细点画线").dxf.lineweight == 25  # 0.25mm * 100
+    assert doc.layers.get("细点画线").dxf.linetype == "DASHDOT"
+    # Z向孔在主视图的轴线位于X=50，从Z=-20到20，各超出6mm。
+    fx, fy, _, _ = result.views["主视图"]
+    axis, = [e for e in doc.groups.get("主视图") if e.dxf.layer == "细点画线"]
+    assert (axis.dxf.start.x - fx, axis.dxf.start.y - fy,
+            axis.dxf.end.x - fx, axis.dxf.end.y - fy) == pytest.approx((50, -6, 50, 40 + 6))
+
+
+def test_x_cylinder_front_axis(tmp_path):
+    step = tmp_path / "cylinder.step"
+    export_step(Pos(30, -12, 8) * Cylinder(10, 60, rotation=(0, 90, 0)), step)
+    output = tmp_path / "cylinder"
+    result = draw(parse_args([str(step), "-o", str(output), "--scale", "1:1",
+                             "--name", "圆轴", "--material", "示例材料", "--drawing-no", "AXIS"]))
+    doc = ezdxf.readfile(str(output) + ".dxf")
+    axis, = [e for e in doc.groups.get("主视图") if e.dxf.layer == "细点画线"]
+    x, y, _, _ = result.views["主视图"]
+    # 圆柱X范围30±60/2=[0,60]；主视轴高=半径10，1:1两端各超出3。
+    assert (axis.dxf.start.x - x, axis.dxf.start.y - y,
+            axis.dxf.end.x - x, axis.dxf.end.y - y) == pytest.approx((-3, 10, 60 + 3, 10))
+
+
+def test_concentric_circles_have_one_cross_and_one_side_axis(tmp_path):
+    step = tmp_path / "ring.step"
+    export_step(Cylinder(12, 20) - Cylinder(5, 30), step)
+    output = tmp_path / "ring"
+    result = draw(parse_args([str(step), "-o", str(output), "--scale", "1:1",
+                             "--name", "圆环", "--material", "示例材料", "--drawing-no", "RING"]))
+    doc = ezdxf.readfile(str(output) + ".dxf")
+    lines = [e for e in doc.groups.get("俯视图") if e.dxf.layer == "细点画线"]
+    assert len(lines) == 2  # 内外圆各上下两条圆边，最终只有一个十字。
+    x, y, _, _ = result.views["俯视图"]
+    # 包围盒24×24，中心(12,12)；采用外圆半径12，半长=12+3=15。
+    actual = sorted((e.dxf.start.x - x, e.dxf.start.y - y,
+                     e.dxf.end.x - x, e.dxf.end.y - y) for e in lines)
+    for measured, expected in zip(actual, [(-3, 12, 27, 12), (12, -3, 12, 27)]):
+        assert measured == pytest.approx(expected)
+    # 内外圆柱面的侧向轴线完全重合；各侧向视图仅一条，长20+2*3=26。
+    for name in ("主视图", "左视图"):
+        axis, = [e for e in doc.groups.get(name) if e.dxf.layer == "细点画线"]
+        assert (axis.dxf.end - axis.dxf.start).magnitude == pytest.approx(20 + 2 * 3)
+
+
 def test_entities_fit_frame_and_layers(box_drawing):
     _, result, doc = box_drawing
     # 裁切边是纸张外边界，按定义在内图框之外；其余包含尺寸块和标题文字。
