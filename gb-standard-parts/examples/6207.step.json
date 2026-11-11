@@ -1,0 +1,48 @@
+{
+  "kind": "bearing",
+  "size": "6207",
+  "variant": "",
+  "unit": "mm",
+  "dimensions": {
+    "d": {
+      "value": 35.0,
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "D": {
+      "value": 72.0,
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "B": {
+      "value": 17.0,
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "inner_ring_D": {
+      "value": 47.333333333333336,
+      "source": "简化画法：把总径向厚度均分为内环、间隙、外环；非标准内部尺寸",
+      "status": "示例假设",
+      "formula": "d+(D−d)/3",
+      "formula_status": ""
+    },
+    "outer_ring_d": {
+      "value": 59.66666666666667,
+      "source": "简化画法：把总径向厚度均分为内环、间隙、外环；非标准内部尺寸",
+      "status": "示例假设",
+      "formula": "d+2(D−d)/3",
+      "formula_status": ""
+    }
+  },
+  "notes": [
+    "简化画法：两个分离的环，无滚珠、保持架、密封、沟道和圆角。",
+    "仅d、D、B为外形数据；不含厂商相关的Cr/C0r。"
+  ],
+  "step_file": "6207.step"
+}

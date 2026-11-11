@@ -1,0 +1,76 @@
+{
+  "kind": "key",
+  "size": "10x8",
+  "variant": "A",
+  "unit": "mm",
+  "dimensions": {
+    "d_min": {
+      "value": 30.0,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "d_max": {
+      "value": 38.0,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "b": {
+      "value": 10.0,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "h": {
+      "value": 8.0,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "t1": {
+      "value": 5.0,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "t2": {
+      "value": 3.3,
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    },
+    "shaft_d": {
+      "value": 38.0,
+      "source": "用户指定轴径",
+      "status": "用户输入",
+      "formula": "",
+      "formula_status": ""
+    },
+    "end_radius": {
+      "value": 5.0,
+      "source": "A/C型理想半圆端部简化画法；非标准端部细节",
+      "status": "示例假设",
+      "formula": "b/2",
+      "formula_status": ""
+    },
+    "length": {
+      "value": 50.0,
+      "source": "GB/T 1096—2003 键长系列公开复现表（表号未取得）；参数出处表§5明确提及450、500",
+      "status": "已核对（公开复现表）",
+      "formula": "",
+      "formula_status": ""
+    }
+  },
+  "notes": [
+    "区间为(d_min,d_max]；原参考代码提示个别边界须最终核对标准原表。",
+    "未验证各截面可用长度组合；圆头半径b/2为A/C型理想几何，无倒角与公差。"
+  ],
+  "step_file": "key_A_10x8x50.step"
+}
