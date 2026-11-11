@@ -29,6 +29,9 @@ def test_reducer_chain():
         assert result.returncode == 0, result.stdout + result.stderr
         assert (out / "kinematics.md").is_file()
         assert json.loads((out / "kinematics.json").read_text(encoding="utf-8"))["results"]
+        skeleton = json.loads((out / "calc_skeleton.json").read_text(encoding="utf-8"))
+        assert skeleton["checks"] and skeleton["待填写"]
+        assert skeleton["checks"][0]["inputs"]["tau_allow"]["value"] is None
         raw = (out / "calc_results.json").read_bytes()
         calc = json.loads(raw)
         assert calc["results"] and all(r["status"] == "PASS" for r in calc["results"])

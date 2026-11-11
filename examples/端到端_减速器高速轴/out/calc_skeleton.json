@@ -1,0 +1,339 @@
+{
+  "title": "single_stage_task.json 各轴初估与平键校核（待补齐）",
+  "checks": [
+    {
+      "id": "shaft-0-shaft_torsion_estimate",
+      "name": "电动机轴 shaft_torsion_estimate",
+      "type": "shaft_torsion_estimate",
+      "inputs": {
+        "P": {
+          "value": 3.8736421095889995,
+          "unit": "kW",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第0轴",
+          "status": "示例假设"
+        },
+        "n": {
+          "value": 1440,
+          "unit": "r/min",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第0轴",
+          "status": "示例假设"
+        },
+        "tau_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "shaft-0-key_flat",
+      "name": "电动机轴 key_flat",
+      "type": "key_flat",
+      "inputs": {
+        "T": {
+          "value": 25689.779268454822,
+          "unit": "N·mm",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第0轴",
+          "status": "示例假设"
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "b": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "h": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "L": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "sigma_p_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        }
+      },
+      "key_type": ""
+    },
+    {
+      "id": "shaft-1-shaft_torsion_estimate",
+      "name": "I轴 shaft_torsion_estimate",
+      "type": "shaft_torsion_estimate",
+      "inputs": {
+        "P": {
+          "value": 3.7186964252054393,
+          "unit": "kW",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第1轴",
+          "status": "示例假设"
+        },
+        "n": {
+          "value": 480.0,
+          "unit": "r/min",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第1轴",
+          "status": "示例假设"
+        },
+        "tau_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "shaft-1-key_flat",
+      "name": "I轴 key_flat",
+      "type": "key_flat",
+      "inputs": {
+        "T": {
+          "value": 73986.5642931499,
+          "unit": "N·mm",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第1轴",
+          "status": "示例假设"
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "b": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "h": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "L": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "sigma_p_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        }
+      },
+      "key_type": ""
+    },
+    {
+      "id": "shaft-2-shaft_torsion_estimate",
+      "name": "II轴 shaft_torsion_estimate",
+      "type": "shaft_torsion_estimate",
+      "inputs": {
+        "P": {
+          "value": 3.535353535353535,
+          "unit": "kW",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第2轴",
+          "status": "示例假设"
+        },
+        "n": {
+          "value": 66.85236768802228,
+          "unit": "r/min",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第2轴",
+          "status": "示例假设"
+        },
+        "tau_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "shaft-2-key_flat",
+      "name": "II轴 key_flat",
+      "type": "key_flat",
+      "inputs": {
+        "T": {
+          "value": 505032.6178451178,
+          "unit": "N·mm",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第2轴",
+          "status": "示例假设"
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "b": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "h": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "L": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "sigma_p_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        }
+      },
+      "key_type": ""
+    },
+    {
+      "id": "shaft-3-shaft_torsion_estimate",
+      "name": "工作机轴 shaft_torsion_estimate",
+      "type": "shaft_torsion_estimate",
+      "inputs": {
+        "P": {
+          "value": 3.4999999999999996,
+          "unit": "kW",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第3轴",
+          "status": "示例假设"
+        },
+        "n": {
+          "value": 66.85236768802228,
+          "unit": "r/min",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第3轴",
+          "status": "示例假设"
+        },
+        "tau_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "shaft-3-key_flat",
+      "name": "工作机轴 key_flat",
+      "type": "key_flat",
+      "inputs": {
+        "T": {
+          "value": 499982.29166666657,
+          "unit": "N·mm",
+          "source": "reducer-course-design 运动学计算：single_stage_task.json 第3轴",
+          "status": "示例假设"
+        },
+        "d": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "b": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "h": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "L": {
+          "value": null,
+          "unit": "mm",
+          "source": "",
+          "status": ""
+        },
+        "sigma_p_allow": {
+          "value": null,
+          "unit": "MPa",
+          "source": "",
+          "status": ""
+        }
+      },
+      "key_type": ""
+    }
+  ],
+  "待填写": [
+    "checks[0].inputs.tau_allow",
+    "checks[0].inputs.d",
+    "checks[1].inputs.d",
+    "checks[1].inputs.b",
+    "checks[1].inputs.h",
+    "checks[1].inputs.L",
+    "checks[1].inputs.sigma_p_allow",
+    "checks[1].key_type",
+    "checks[2].inputs.tau_allow",
+    "checks[2].inputs.d",
+    "checks[3].inputs.d",
+    "checks[3].inputs.b",
+    "checks[3].inputs.h",
+    "checks[3].inputs.L",
+    "checks[3].inputs.sigma_p_allow",
+    "checks[3].key_type",
+    "checks[4].inputs.tau_allow",
+    "checks[4].inputs.d",
+    "checks[5].inputs.d",
+    "checks[5].inputs.b",
+    "checks[5].inputs.h",
+    "checks[5].inputs.L",
+    "checks[5].inputs.sigma_p_allow",
+    "checks[5].key_type",
+    "checks[6].inputs.tau_allow",
+    "checks[6].inputs.d",
+    "checks[7].inputs.d",
+    "checks[7].inputs.b",
+    "checks[7].inputs.h",
+    "checks[7].inputs.L",
+    "checks[7].inputs.sigma_p_allow",
+    "checks[7].key_type"
+  ]
+}

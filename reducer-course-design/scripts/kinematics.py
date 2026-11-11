@@ -209,15 +209,52 @@ def main():
     parser.add_argument("task", type=Path)
     parser.add_argument("-o", required=True, type=Path, help="中文 Markdown 输出")
     parser.add_argument("--json", type=Path, help="机器可读结果（含原始输入出处）")
+    parser.add_argument("--calc-skeleton", type=Path, help="gb-calc-report 校核输入骨架（须补齐待填写项）")
     args = parser.parse_args()
     try:
         task = validate(json.loads(args.task.read_text(encoding="utf-8")))
+        if args.calc_skeleton and task.get("motor") is None:
+            raise ValueError("--calc-skeleton 需要 motor 及各级传动比，初算尚无各轴参数")
     except (ValueError, OSError) as exc:
         parser.exit(2, f"输入错误：{exc}\n")
     result = calculate(task)
     args.o.write_text(render(task, result), encoding="utf-8")
     if args.json:
         args.json.write_text(json.dumps({"inputs": task, "results": result}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.calc_skeleton:
+        # Conservative task-wide provenance: any example assumption taints all exports.
+        status = "用户输入"
+        pending = [task]
+        while pending:
+            item = pending.pop()
+            if isinstance(item, dict):
+                if item.get("status") == "示例假设":
+                    status = "示例假设"
+                pending.extend(item.values())
+            elif isinstance(item, list):
+                pending.extend(item)
+        skeleton = {"title": f"{args.task.name} 各轴初估与平键校核（待补齐）", "checks": [], "待填写": []}
+        # 第0轴 is the motor, followed by I/II[/III] and the working-machine shaft.
+        for index, shaft in enumerate(result["shafts"]):
+            source = f"reducer-course-design 运动学计算：{args.task.name} 第{index}轴"
+            for kind, supplied, missing in (
+                ("shaft_torsion_estimate", {"P": (shaft["P"], "kW"), "n": (shaft["n"], "r/min")},
+                 {"tau_allow": "MPa", "d": "mm"}),
+                ("key_flat", {"T": (shaft["T"] * 1000, "N·mm")},
+                 {"d": "mm", "b": "mm", "h": "mm", "L": "mm", "sigma_p_allow": "MPa"}),
+            ):
+                path = f"checks[{len(skeleton['checks'])}]"
+                check = {"id": f"shaft-{index}-{kind}", "name": f"{shaft['name']} {kind}", "type": kind,
+                         "inputs": {key: {"value": value, "unit": unit, "source": source, "status": status}
+                                    for key, (value, unit) in supplied.items()}}
+                for key, unit in missing.items():
+                    check["inputs"][key] = {"value": None, "unit": unit, "source": "", "status": ""}
+                    skeleton["待填写"].append(f"{path}.inputs.{key}")
+                if kind == "key_flat":
+                    check["key_type"] = ""
+                    skeleton["待填写"].append(f"{path}.key_type")
+                skeleton["checks"].append(check)
+        args.calc_skeleton.write_text(json.dumps(skeleton, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Engineering FAIL still leaves an inspectable report, and signals the caller.
     return 1 if any(not check["pass"] for check in result["checks"]) else 0
 

@@ -56,10 +56,17 @@ description: 引导机械设计与制造专业学生完成单级或两级圆柱�
 
 ```bash
 python scripts/kinematics.py examples/single_stage_task.json -o kinematics.md --json kinematics.json
+python scripts/kinematics.py examples/single_stage_task.json -o kinematics.md --calc-skeleton calc-skeleton.json
 python scripts/kinematics.py examples/two_stage_task.json -o two-stage.md
 ```
 
 退出码：0 表示已执行的数值检查通过（无 motor 时仅完成初算，仍返回0）；1 表示已生成报告但存在 FAIL；2 表示输入文件或输入格式错误。输出 JSON 包含原始 `inputs` 及 `results`；它是本技能结果文件，**不是** gb-calc-report 的校核 JSON。
+
+`--calc-skeleton` 另写 `title/checks` 校核输入骨架，要求已提供 `motor`。按各轴结果顺序编号：第0轴为电动机轴，随后为 I、II（两级时还有 III）及工作机轴。每根轴生成 `shaft_torsion_estimate`（填入 P/kW、n/r/min）和 `key_flat`（T 从 N·m 乘以 1000 转为 N·mm），保留完整计算精度。出处为 `reducer-course-design 运动学计算：<任务文件名> 第N轴`，不含机器绝对路径。
+
+导出状态采用保守的整份任务规则：任一带出处输入为「示例假设」，全部导出载荷均为「示例假设」；否则为「用户输入」，表示由用户提交的任务推导，并非标准表值已核实。原输入中的「未核对原文」等限制仍有效，应同时保存任务文件及 `--json` 的原始输入台账，不能用推导状态代替原出处核对。
+
+运动学无法确定的 `tau_allow`、`d`、`b`、`h`、`L`、`sigma_p_allow` 均写为 `{"value": null, "unit": "对应单位", "source": "", "status": ""}`；`key_type` 留为空字符串，不默认猜键型。顶层 `待填写` 逐项列出字段路径。使用前依实际结构和可靠依据补齐每项数值、出处、状态，选择 `key_type` 为 A/B/C，并删除顶层 `待填写`（校核器只接受 `title/checks`），再运行兄弟技能。未补齐时校核器会集中报出字段问题，不会生成报告。每项键校核只是连接模板，应按实际连接调整；骨架不涵盖弯扭、齿轮或轴承校核，也不会自动选择尺寸和许用值。
 
 ### JSON 输入约定
 
@@ -83,7 +90,7 @@ python scripts/kinematics.py examples/two_stage_task.json -o two-stage.md
 python -m pytest -q reducer-course-design/tests
 ```
 
-上述测试命令在仓库根目录运行；测试包含手算期望、两种功率输入、圆整误差、各轴参数、功率选型失败及非法输入拒绝。显示数值会舍入，计算保留原始浮点精度。
+上述测试命令在仓库根目录运行；测试包含手算期望、两种功率输入、圆整误差、各轴参数、功率选型失败、校核骨架的单位换算与待填项拒绝、补齐后的校核判定及非法输入拒绝。显示数值会舍入，计算保留原始浮点精度。
 
 ## 局限与免责声明
 
