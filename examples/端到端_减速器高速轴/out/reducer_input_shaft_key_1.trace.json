@@ -1,0 +1,111 @@
+{
+  "script_version": "1.0.0",
+  "part": "reducer_input_shaft_key_1",
+  "step": "reducer_input_shaft_key_1.step",
+  "spec": "../../../calc-to-part/examples/reducer_part.json",
+  "spec_sha256": "267926a08908880ead9d1ff9c9dff60db209b3c48b11d7fe2abc18736135b9b4",
+  "calc": "calc_results.json",
+  "calc_results_sha256": "fa0520f697f09ccfd23e8b1ba5a2a4c68f09cef300c981a15a0dc0598ae72f95",
+  "calc_input_sha256": "ca8a3eefbd5803f691d8ecb4bd98f674c82beb4e36b3b9712ca545b664a0efe4",
+  "calc_script_version": "1.0.0",
+  "linked_checks": {
+    "shaft-input-estimate": {
+      "status": "PASS",
+      "allow_fail": false,
+      "warnings": [
+        "采用 Wt≈0.2d³ 的教学估算，未自动计入键槽、弯矩和结构修正。",
+        "输入来源待核对：P、n、tau_allow、d",
+        "公式来源：濮良贵、陈国定、吴立言《机械设计》第九版第 15 章；未核对原文。PASS 只表示给定输入下通过本项判据。"
+      ],
+      "minimum_diameter": {
+        "value": 20.89205654276503,
+        "unit": "mm",
+        "source": "濮良贵、陈国定、吴立言《机械设计》第九版第 15 章；d_min = ∛(9.55×10⁶ P/(0.2 [τ] n))",
+        "status": "未核对原文",
+        "origin": {
+          "kind": "calc",
+          "check_id": "shaft-input-estimate",
+          "name": "d_min"
+        },
+        "length_series": null
+      }
+    },
+    "key-input": {
+      "status": "PASS",
+      "allow_fail": false,
+      "warnings": [
+        "k=0.5h 是教材近似假设（未核对原文）；本工具不内置键尺寸表，b、h、L 均须输入。",
+        "输入来源待核对：T、b、h、L、d、sigma_p_allow",
+        "公式来源：濮良贵、陈国定、吴立言《机械设计》第九版第 6 章；未核对原文。PASS 只表示给定输入下通过本项判据。"
+      ]
+    }
+  },
+  "warnings": [],
+  "tables": {
+    "keys_gbt1095.csv": "987d8699631823cce4da3a01dce2ce3d367a41d5df19dfe1f754f9126b8a1660",
+    "key_lengths_gbt1096.csv": "d5cbf67e1f2c4e83bd90c26afe57f8bba4be731ac56706a99c2aba5773958253"
+  },
+  "keyways": [
+    {
+      "segment_index": 1,
+      "key_type": "A"
+    }
+  ],
+  "dimensions": {
+    "keyways[0].b": {
+      "value": 8.0,
+      "unit": "mm",
+      "source": "教学算例：键宽几何假设，未作为国标查表值",
+      "status": "示例假设",
+      "origin": {
+        "kind": "calc",
+        "check_id": "key-input",
+        "name": "b"
+      },
+      "length_series": null
+    },
+    "keyways[0].h": {
+      "value": 7.0,
+      "unit": "mm",
+      "source": "教学算例：键高几何假设，未作为国标查表值",
+      "status": "示例假设",
+      "origin": {
+        "kind": "calc",
+        "check_id": "key-input",
+        "name": "h"
+      },
+      "length_series": null
+    },
+    "keyways[0].t1": {
+      "value": 4.0,
+      "unit": "mm",
+      "source": "GB/T 1095—2003 平键键槽剖面公开复现表（表号未取得）；参数出处表§5",
+      "status": "已核对（公开复现表）",
+      "origin": {
+        "kind": "table",
+        "file": "keys_gbt1095.csv",
+        "row": 7,
+        "column": "t1",
+        "diameter_interval": "(22, 30]"
+      },
+      "length_series": null
+    },
+    "keyways[0].length": {
+      "value": 45.0,
+      "unit": "mm",
+      "source": "教学算例：键总长几何假设",
+      "status": "示例假设",
+      "origin": {
+        "kind": "calc",
+        "check_id": "key-input",
+        "name": "L"
+      },
+      "length_series": {
+        "file": "key_lengths_gbt1096.csv",
+        "row": 16,
+        "source": "GB/T 1096—2003 键长系列公开复现表（表号未取得）；参数出处表§5明确提及450、500",
+        "status": "已核对（公开复现表）"
+      }
+    }
+  }
+}
