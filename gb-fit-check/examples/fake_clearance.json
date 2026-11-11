@@ -1,0 +1,17 @@
+{
+  "nominal_mm": 30,
+  "unit": "µm",
+  "hole_code": "孔_演示",
+  "shaft_code": "轴_演示",
+  "ES": {"value": 2000, "source": "示例假设，非标准值；人为整千微米孔上偏差", "status": "示例假设"},
+  "EI": {"value": 0, "source": "示例假设，非标准值；人为孔下偏差", "status": "示例假设"},
+  "es": {"value": -1000, "source": "示例假设，非标准值；人为整千微米轴上偏差", "status": "示例假设"},
+  "ei": {"value": -2000, "source": "示例假设，非标准值；人为整千微米轴下偏差", "status": "示例假设"},
+  "requirement": {
+    "type": "clearance",
+    "min_um": 0,
+    "max_um": 5000,
+    "source": "示例假设，非标准值；人为间隙范围，不是选型建议",
+    "status": "示例假设"
+  }
+}

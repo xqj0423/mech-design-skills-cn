@@ -1,0 +1,2 @@
+nominal_min_exclusive,nominal_max_inclusive,code,upper_um,lower_um,source,status
+0,100,DEMO,2000,1000,示例假设，非标准值；人为整数演示行，不对应任何标准公差带,示例假设

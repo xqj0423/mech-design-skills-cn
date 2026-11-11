@@ -1,0 +1,44 @@
+{
+  "input": {
+    "EI": {
+      "source": "示例假设，非标准值；人为整数演示行，不对应任何标准公差带",
+      "status": "示例假设",
+      "value": "1000"
+    },
+    "ES": {
+      "source": "示例假设，非标准值；人为整数演示行，不对应任何标准公差带",
+      "status": "示例假设",
+      "value": "2000"
+    },
+    "ei": {
+      "source": "示例假设，非标准值；人为整数演示行，不对应任何标准公差带",
+      "status": "示例假设",
+      "value": "1000"
+    },
+    "es": {
+      "source": "示例假设，非标准值；人为整数演示行，不对应任何标准公差带",
+      "status": "示例假设",
+      "value": "2000"
+    },
+    "hole_code": "DEMO",
+    "nominal_mm": "30",
+    "shaft_code": "DEMO",
+    "unit": "µm"
+  },
+  "result": {
+    "Dmax_mm": "32",
+    "Dmin_mm": "31",
+    "Tf_um": "2000",
+    "Th_um": "1000",
+    "Ts_um": "1000",
+    "Xmax_um": "1000",
+    "Xmin_um": "-1000",
+    "Ymax_um": "1000",
+    "Ymin_um": "-1000",
+    "basis": [],
+    "dmax_mm": "32",
+    "dmin_mm": "31",
+    "fit_type": "transition",
+    "identity_ok": true
+  }
+}

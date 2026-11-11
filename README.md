@@ -13,6 +13,7 @@
 | [reducer-course-design](reducer-course-design/) | 减速器课程设计分阶段流程、运动与动力参数计算脚本、说明书结构与检查清单 | 可用，测试通过 |
 | [gb-standard-parts](gb-standard-parts/) | 国标标准件可追溯数据 + build123d 模型：粗牙螺纹基本尺寸、平键剖面与长度系列、深沟球轴承 6205–6210 外形；螺栓/螺母/垫圈尺寸须用户按标准表填 CSV，绝不内置未核对数值 | 可用，测试通过 |
 | [calc-to-part](calc-to-part/) | 计算结果直接驱动参数化零件：引用 gb-calc-report 的 `--json` 结果和标准件表生成阶梯轴 + 平键 STEP，键槽与键尺寸一致，附尺寸来源追溯表（含输入 SHA-256） | 可用，测试通过 |
+| [gb-fit-check](gb-fit-check/) | 孔轴公差与配合复算：极限尺寸、间隙/过盈/过渡判定、配合公差恒等检查；ES/EI/es/ei 只来自用户提供的 GB/T 1800.2 表页或教材附录（JSON 或 CSV 查表），不内置任何偏差数值，不按 H7/k6 代号猜数 | 可用，测试通过 |
 
 ## 安装
 
@@ -23,7 +24,7 @@
 ## 依赖
 
 - 脚本语言与标准库 API 要求 Python **3.11+**（校核脚本使用 `math.cbrt`）；完整链路及全部测试在 **Python 3.13** 环境验证，其他解释器与依赖组合未逐一验证。
-- `gb-calc-report`、`reducer-course-design` 的运行脚本只需 Python 标准库。
+- `gb-calc-report`、`reducer-course-design`、`gb-fit-check` 的运行脚本只需 Python 标准库。
 - `calc-to-part` 和 `gb-standard-parts` 的 STEP 建模需 **build123d**，已测试版本 **0.13.0**；标准件只查表时不需要加载建模库。
 - `build123d-gb-drawing` 需 **build123d 0.13.0** 和 **ezdxf**；全部测试另需 **pytest**。使用已准备好的依赖环境，运行脚本不会安装依赖。
 
@@ -56,7 +57,7 @@ PYTHON=python3.13 bash examples/端到端_减速器高速轴/run.sh
 
 ## 运行测试
 
-在仓库根目录运行，覆盖五个技能及端到端集成测试：
+在仓库根目录运行，覆盖六个技能及端到端集成测试：
 
 ```bash
 python -m pytest -q
