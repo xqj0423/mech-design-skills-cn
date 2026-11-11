@@ -173,7 +173,11 @@ def validate(data):
 
 
 def fmt(value):
-    return format(value, ".15g")
+    return format(value, ".4g")
+
+
+def fmt_input(value):
+    return str(value).removesuffix(".0")
 
 
 def cell(value):
@@ -301,13 +305,13 @@ def render(data, results, sha256, date=None):
     lines = [f"# {cell(data['title'])}", "", f"脚本版本：{VERSION}", f"输入文件 SHA-256：{sha256}"]
     if date is not None:
         lines.append(f"生成日期（用户传入）：{cell(date)}")
-    lines += ["", "数值显示保留 15 位有效数字，判定使用未舍入值；完整数值可用 --json 导出。",
+    lines += ["", "结果、许用值及代入值显示保留 4 位有效数字，利用率保留 3 位小数；输入表保留输入数值并省略末尾 .0。判定使用未舍入值；完整数值可用 --json 导出。",
               "利用率：上限判据为结果/许用值，下限判据为要求值/实际值；≤1 通过。F1>0 的零阈值判据不定义利用率。",
               "WARN 与数值 PASS/FAIL 分列；存在待核对来源时，数值通过不代表工程合规。", "", "## 汇总表", "",
               "| 校核 | 结果 | 许用值/要求 | 利用率 | 判定 |", "| --- | --- | --- | --- | --- |"]
     for check, result in zip(data["checks"], results):
         for row in result["criteria"]:
-            ratio = "—" if row["ratio"] is None else fmt(row["ratio"])
+            ratio = "—" if row["ratio"] is None else format(row["ratio"], ".3f")
             lines.append(f"| {cell(check['id'])} {cell(check['name'])} / {row['label']} | {fmt(row['value'])} {row['unit']} | {cell(row['relation'])} {fmt(row['allowable'])} {row['unit']} | {ratio} | {row['status']} |")
     for check, result in zip(data["checks"], results):
         lines += ["", f"## {cell(check['id'])} {cell(check['name'])}（{result['status']}）", "",
@@ -317,13 +321,13 @@ def render(data, results, sha256, date=None):
             lines.append(f"模型选择（用户输入）：{field} = {check[field]}")
         lines += ["", "| 符号 | 含义 | 值 | 单位 | 出处 | 状态 |", "| --- | --- | --- | --- | --- | --- |"]
         for key, record in check["inputs"].items():
-            lines.append(f"| {key} | {FIELDS[check['type']][key][1]} | {fmt(record['value'])} | {record['unit']} | {cell(record['source'])} | {record['status']} |")
+            lines.append(f"| {key} | {FIELDS[check['type']][key][1]} | {fmt_input(record['value'])} | {record['unit']} | {cell(record['source'])} | {record['status']} |")
         lines += ["", "### 公式与代入", ""]
         for item in result["steps"]:
             lines += [f"公式：{item['formula']}", "",
                       f"代入：{item['substitution']} = {fmt(item['value'])} {item['unit']}", ""]
         for row in result["criteria"]:
-            ratio = "不适用" if row["ratio"] is None else fmt(row["ratio"])
+            ratio = "不适用" if row["ratio"] is None else format(row["ratio"], ".3f")
             lines.append(f"判据：{row['label']} = {fmt(row['value'])} {row['unit']} {row['relation']} {fmt(row['allowable'])} {row['unit']}；利用率 {ratio}；{row['status']}。")
         lines += ["", *[f"- WARN：{cell(warning)}" for warning in result["warnings"]]]
     lines += ["", "## 数据来源核对清单", "", "以下逐项列出所有非“已核对（公开复现表）”输入；公式均为“未核对原文”，也须按各节出处核查。", "",
@@ -331,7 +335,7 @@ def render(data, results, sha256, date=None):
     for check in data["checks"]:
         for key, record in check["inputs"].items():
             if record["status"] != VERIFIED:
-                lines.append(f"| {cell(check['id'])} | {key} | {fmt(record['value'])} | {record['unit']} | {cell(record['source'])} | {record['status']} |")
+                lines.append(f"| {cell(check['id'])} | {key} | {fmt_input(record['value'])} | {record['unit']} | {cell(record['source'])} | {record['status']} |")
     failed = [result["id"] for result in results if result["status"] == "FAIL"]
     lines += ["", "结论：" + ("全部通过（仅指所列模型及输入下的数值判据，WARN 仍须处理）。" if not failed else "未通过：" + "、".join(map(cell, failed)) + "。"), ""]
     return "\n".join(lines)

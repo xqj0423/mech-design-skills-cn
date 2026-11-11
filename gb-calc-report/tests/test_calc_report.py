@@ -119,6 +119,8 @@ def test_tight_bolt_preload_and_diameter(document):
     assert result["criteria"][1]["value"] == 1000
     assert result["steps"][1]["value"] == 2000
     assert result["steps"][2]["value"] == pytest.approx(25 * math.pi)
+    report = calc.render(data, [result], "abc")
+    assert "1.3×2000/78.54 = 33.1 MPa" in report
 
 
 @pytest.mark.parametrize("f0,residual", [(500, -250), (750, 0)])
@@ -307,6 +309,45 @@ def test_report_traces_formulas_sources_and_criteria(document):
     assert "2026-11-12" in calc.render(data, results, "abc", "2026-11-12")
 
 
+def test_report_display_precision_and_original_inputs(document):
+    data = document("key_flat")
+    inputs = data["checks"][0]["inputs"]
+    inputs["T"]["value"] = 40000.123456789
+    inputs["sigma_p_allow"]["value"] = 50.123456789
+    inputs["b"]["value"] = 10.0
+    results = calc.calculate(calc.validate(data))
+    # k=4，l=40；σp=2×40000.123456789/(4×40×20)=40000.123456789/1600。
+    expected = 40000.123456789 / 1600
+    assert results[0]["criteria"][0]["value"] == pytest.approx(expected, rel=1e-14)
+    report = calc.render(data, results, "abc")
+    assert "| T | 传递转矩 | 40000.123456789 |" in report
+    assert "| c1 | T | 40000.123456789 |" in report
+    assert "| b | 键宽 | 10 |" in report
+    assert "| c1 | b | 10 |" in report
+    assert "代入：2×(4e+04/1000)×1000/(4×40×20) = 25 MPa" in report
+    assert "| 25 MPa | &lt;= 50.12 MPa | 0.499 | PASS |" in report
+    assert "判据：σp = 25 MPa <= 50.12 MPa；利用率 0.499；PASS。" in report
+    assert "4 位有效数字" in report
+    assert "利用率保留 3 位小数" in report
+
+
+@pytest.mark.parametrize("torque,status", [(39999.9, "PASS"), (40000.1, "FAIL")])
+def test_report_rounding_does_not_change_decisions(document, torque, status):
+    data = document("key_flat")
+    inputs = data["checks"][0]["inputs"]
+    inputs["T"]["value"] = torque
+    inputs["sigma_p_allow"]["value"] = 25
+    results = calc.calculate(calc.validate(data))
+    # σp=2T/(4×40×20)=T/1600，利用率=T/40000；两侧均显示25和1.000。
+    row = results[0]["criteria"][0]
+    assert row["value"] == pytest.approx(torque / 1600, rel=1e-14)
+    assert row["ratio"] == pytest.approx(torque / 40000, rel=1e-14)
+    assert row["status"] == status
+    report = calc.render(data, results, "abc")
+    assert f"| 25 MPa | &lt;= 25 MPa | 1.000 | {status} |" in report
+    assert f"判据：σp = 25 MPa <= 25 MPa；利用率 1.000；{status}。" in report
+
+
 def test_cli_errors_are_aggregated_and_output_absent(document, tmp_path):
     data = document("bolt_shear")
     inputs = data["checks"][0]["inputs"]
@@ -348,6 +389,10 @@ def test_cli_reproducibility_json_and_example(tmp_path):
     assert {row["type"] for row in payload["results"]} == set(CASES)
     assert all(row["status"] == "PASS" for row in payload["results"])
     assert payload["input"] == json.loads(path.read_bytes())
+    # 剪切τ=6000/(1×π×12²/4)=6000/(36π)，利用率=τ/100，JSON 不舍入。
+    shear = payload["results"][1]["criteria"][0]
+    assert shear["value"] == pytest.approx(6000 / (36 * math.pi), rel=1e-14)
+    assert shear["ratio"] == pytest.approx(6000 / (3600 * math.pi), rel=1e-14)
 
 
 def test_cli_protects_input_file(tmp_path):
