@@ -1,0 +1,118 @@
+{
+  "title": "单级圆柱齿轮减速器计算说明书（教学假设算例）",
+  "checks": [
+    {
+      "id": "bolt-axial",
+      "name": "箱盖单个紧螺栓轴向强度与紧密性",
+      "type": "bolt_tight_axial",
+      "inputs": {
+        "F": {"value": 4000, "unit": "N", "source": "教学算例：单栓工作载荷假设，非标准值", "status": "示例假设"},
+        "F1": {"value": 6000, "unit": "N", "source": "教学算例：残余预紧力设计假设，非推荐表值", "status": "示例假设"},
+        "chi": {"value": 0.25, "unit": "1", "source": "教学算例：相对刚度假设，未据接合件刚度计算", "status": "示例假设"},
+        "As": {"value": 100, "unit": "mm²", "source": "教学算例：有效承载面积假设，不对应指定公称螺纹；正式使用须核对截面及系数适用性", "status": "示例假设"},
+        "sigma_s": {"value": 600, "unit": "MPa", "source": "教学算例：屈服强度假设，不代表螺栓等级规定值", "status": "示例假设"},
+        "S": {"value": 2, "unit": "1", "source": "教学算例：安全系数设计假设", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "bolt-shear",
+      "name": "定位铰制孔螺栓剪切与孔壁挤压",
+      "type": "bolt_shear",
+      "inputs": {
+        "F": {"value": 6000, "unit": "N", "source": "教学算例：单栓横向载荷假设，与箱盖轴向工况分别校核", "status": "示例假设"},
+        "m": {"value": 1, "unit": "1", "source": "教学算例：单剪结构假设", "status": "示例假设"},
+        "d0": {"value": 12, "unit": "mm", "source": "教学算例：受剪杆径假设，非 GB/T 27 查表值", "status": "示例假设"},
+        "delta_min": {"value": 12, "unit": "mm", "source": "教学算例：最小接触高度几何假设", "status": "示例假设"},
+        "tau_allow": {"value": 100, "unit": "MPa", "source": "教学算例：许用切应力假设，非材料或标准表值", "status": "示例假设"},
+        "sigma_p_allow": {"value": 150, "unit": "MPa", "source": "教学算例：较弱孔壁材料许用挤压应力假设，非标准值", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "key-input",
+      "name": "高速轴普通平键挤压",
+      "type": "key_flat",
+      "key_type": "A",
+      "inputs": {
+        "T": {"value": 54713.541666666664, "unit": "N·mm", "source": "教学算例：高速轴功率5.5 kW、转速960 r/min假设，按9.55×10⁶P/n计算；换算依据《机械设计》第九版第15章，原文未核", "status": "示例假设"},
+        "b": {"value": 8, "unit": "mm", "source": "教学算例：键宽几何假设，未作为国标查表值", "status": "示例假设"},
+        "h": {"value": 7, "unit": "mm", "source": "教学算例：键高几何假设，未作为国标查表值", "status": "示例假设"},
+        "L": {"value": 45, "unit": "mm", "source": "教学算例：键总长几何假设", "status": "示例假设"},
+        "d": {"value": 30, "unit": "mm", "source": "教学算例：高速轴键连接段轴径假设", "status": "示例假设"},
+        "sigma_p_allow": {"value": 90, "unit": "MPa", "source": "教学算例：平键许用挤压应力设计假设，非教材表值", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "shaft-input-estimate",
+      "name": "高速轴扭转估径",
+      "type": "shaft_torsion_estimate",
+      "inputs": {
+        "P": {"value": 5.5, "unit": "kW", "source": "教学算例：高速轴传递功率假设", "status": "示例假设"},
+        "n": {"value": 960, "unit": "r/min", "source": "教学算例：高速轴转速假设", "status": "示例假设"},
+        "tau_allow": {"value": 30, "unit": "MPa", "source": "教学算例：扭转估径许用应力假设，非教材表值", "status": "示例假设"},
+        "d": {"value": 30, "unit": "mm", "source": "教学算例：高速轴选用直径假设，未计键槽修正", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "shaft-output-combined",
+      "name": "低速轴危险截面弯扭合成",
+      "type": "shaft_bending_torsion",
+      "inputs": {
+        "M": {"value": 300000, "unit": "N·mm", "source": "教学算例：低速轴危险截面合成弯矩假设，未做支承反力分析", "status": "示例假设"},
+        "T": {"value": 210100, "unit": "N·mm", "source": "教学算例：高速轴转矩54713.541666666664 N·mm、传动比4、效率0.96假设的乘积", "status": "示例假设"},
+        "alpha": {"value": 0.6, "unit": "1", "source": "教学算例：转矩折合系数假设，非教材推荐值引用", "status": "示例假设"},
+        "d": {"value": 40, "unit": "mm", "source": "教学算例：低速轴危险截面直径假设", "status": "示例假设"},
+        "sigma_allow": {"value": 60, "unit": "MPa", "source": "教学算例：许用弯曲应力设计假设，非材料表值", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "gear-contact",
+      "name": "外啮合齿轮副齿面接触",
+      "type": "gear_contact",
+      "mesh": "external",
+      "inputs": {
+        "ZE": {"value": 190, "unit": "MPa^0.5", "source": "教学算例：弹性系数假设，非某材料配对查表值", "status": "示例假设"},
+        "ZH": {"value": 2.5, "unit": "1", "source": "教学算例：节点区域系数假设，非教材表值引用", "status": "示例假设"},
+        "Zeps": {"value": 0.85, "unit": "1", "source": "教学算例：接触重合度系数假设", "status": "示例假设"},
+        "K": {"value": 1.5, "unit": "1", "source": "教学算例：总载荷系数假设，未分解动载及分布系数", "status": "示例假设"},
+        "T1": {"value": 54713.541666666664, "unit": "N·mm", "source": "教学算例：高速轴假设工况按9.55×10⁶×5.5/960计算，教材第15章换算原文未核", "status": "示例假设"},
+        "b": {"value": 60, "unit": "mm", "source": "教学算例：有效齿宽几何假设", "status": "示例假设"},
+        "d1": {"value": 60, "unit": "mm", "source": "教学算例：小轮24齿、模数2.5 mm的几何假设；几何关系见《机械设计》第九版第10章，原文未核", "status": "示例假设"},
+        "u": {"value": 4, "unit": "1", "source": "教学算例：齿轮副传动比假设", "status": "示例假设"},
+        "sigma_H_allow": {"value": 600, "unit": "MPa", "source": "教学算例：配对两轮较小许用接触应力假设，未查疲劳极限图", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "gear-bending-pinion",
+      "name": "直齿小轮齿根弯曲（大轮需另建校核）",
+      "type": "gear_bending",
+      "gear_type": "spur",
+      "inputs": {
+        "K": {"value": 1.5, "unit": "1", "source": "教学算例：总载荷系数假设", "status": "示例假设"},
+        "T1": {"value": 54713.541666666664, "unit": "N·mm", "source": "教学算例：高速轴假设工况按9.55×10⁶×5.5/960计算，教材第15章换算原文未核", "status": "示例假设"},
+        "b": {"value": 60, "unit": "mm", "source": "教学算例：小轮有效齿宽假设", "status": "示例假设"},
+        "d1": {"value": 60, "unit": "mm", "source": "教学算例：小轮分度圆直径几何假设", "status": "示例假设"},
+        "m": {"value": 2.5, "unit": "mm", "source": "教学算例：直齿模数假设，非优先系列推荐", "status": "示例假设"},
+        "YFa": {"value": 2.7, "unit": "1", "source": "教学算例：小轮齿形系数假设，非查表值", "status": "示例假设"},
+        "YSa": {"value": 1.6, "unit": "1", "source": "教学算例：小轮应力修正系数假设，非查表值", "status": "示例假设"},
+        "Yeps": {"value": 0.7, "unit": "1", "source": "教学算例：弯曲重合度系数假设", "status": "示例假设"},
+        "sigma_F_allow": {"value": 200, "unit": "MPa", "source": "教学算例：小轮许用齿根应力假设，未查疲劳极限图", "status": "示例假设"}
+      }
+    },
+    {
+      "id": "bearing-input",
+      "name": "高速轴球轴承基本额定寿命",
+      "type": "bearing_life",
+      "bearing_type": "ball",
+      "inputs": {
+        "fp": {"value": 1.2, "unit": "1", "source": "教学算例：轴承载荷系数假设", "status": "示例假设"},
+        "X": {"value": 1, "unit": "1", "source": "教学算例：纯径向工况系数假设，正式使用须按轴承样本核对", "status": "示例假设"},
+        "Y": {"value": 0, "unit": "1", "source": "教学算例：轴向载荷不参与当量载荷的工况假设", "status": "示例假设"},
+        "Fr": {"value": 2500, "unit": "N", "source": "教学算例：轴承径向载荷假设，未做轴系反力求解", "status": "示例假设"},
+        "Fa": {"value": 0, "unit": "N", "source": "教学算例：直齿轴系无轴向外载荷假设", "status": "示例假设"},
+        "C": {"value": 28000, "unit": "N", "source": "教学算例：额定动载荷假设，不代表任何轴承型号或厂商样本", "status": "示例假设"},
+        "n": {"value": 960, "unit": "r/min", "source": "教学算例：高速轴转速假设", "status": "示例假设"},
+        "Lh": {"value": 10000, "unit": "h", "source": "教学算例：设计要求寿命假设", "status": "示例假设"}
+      }
+    }
+  ]
+}
