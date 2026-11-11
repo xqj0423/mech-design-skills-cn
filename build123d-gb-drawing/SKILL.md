@@ -19,11 +19,11 @@ description: 需要把 build123d 零件或 STEP 文件出成国标风格三视�
 2. **运行脚本。** 需要 build123d（已用 0.13.0 测试）和 ezdxf；测试另需 pytest。以下出图命令从技能目录运行。使用已有环境，不安装依赖、不联网。填入用户提供的名称、材料、图号；未知材料可写“待确认”，不能自动推断牌号。
 
    ```bash
-   python scripts/gb_drawing.py part.step -o out/零件 \
+   python scripts/gb_drawing.py examples/shaft.step -o out/零件 \
      --sheet A4 --name 零件名 --material 待确认 --drawing-no 图号
    ```
 
-   可指定 `--scale 1:2`、`--orientation portrait|landscape`、`--designer 姓名`、`--date 2026-11-12`。日期是示例输入；省略时留空，不读取当天日期。名称、材料、图号、设计者各限不超过二十四个字符，禁止控制字符、反斜杠和花括号。输出为 `out/零件.dxf` 与 `out/零件.svg`，同名输出会覆盖。
+   以上使用随附阶梯轴 STEP；处理自己的模型时，将 `examples/shaft.step` 替换为已导出的 STEP 路径。输出目录自动创建。可指定 `--scale 1:2`，方向用 `--orientation portrait` 或 `--orientation landscape`，还可加 `--designer 姓名`、`--date 2026-11-12`。日期是示例输入；省略时留空，不读取当天日期。名称、材料、图号、设计者各限不超过二十四个字符，禁止控制字符、反斜杠和花括号。输出为 `out/零件.dxf` 与 `out/零件.svg`，同名输出会覆盖。
 
    默认 A4 竖幅，A3/A2 横幅；显式方向覆盖默认。不传比例时，从支持的有限比例序列中选择能容纳三视图、间距、尺寸及标题栏的最大比例。放不下则明确报错，可增大图幅或减小比例。详细数值和出处状态见[制图约定](references/gb-drawing-conventions.md)。
 

@@ -46,7 +46,14 @@ description: 引导机械设计与制造专业学生完成单级或两级圆柱�
 
 阶段6—9必须先读取 [gb-calc-report](../gb-calc-report/SKILL.md) 的现行输入格式，按其实际接口分别为齿轮、轴、轴承和键生成校核 JSON，再执行它要求的校核命令并保存结果，不以聊天手算替代。传入本报告对应轴的实际 n/P/T，必要时明确把 N·m 乘以 1000 转成 N·mm。兄弟技能不支持的课程要求另列补充校核，不宣称已覆盖。
 
-当前 gb-calc-report 入口为 `scripts/calc_report.py`，顶层为 `title` 与 `checks`；每个数值输入必须有 `value/unit/source/status`。齿轮用 `gear_contact` 与 `gear_bending`（大小轮弯曲分别建项），轴用 `shaft_torsion_estimate` 与 `shaft_bending_torsion`，轴承用 `bearing_life`，平键用 `key_flat`。在仓库根目录执行 `python gb-calc-report/scripts/calc_report.py check.json -o check.md --json check-results.json`，实际字段及模型条件以该技能为准。它不提供轴疲劳细节/刚度、轴承静载和键剪切校核；这些若为课程要求，必须按指导书另补，不能用其现有 PASS 替代。
+当前 gb-calc-report 入口为 `scripts/calc_report.py`，顶层为 `title` 与 `checks`；每个数值输入必须有 `value/unit/source/status`。齿轮用 `gear_contact` 与 `gear_bending`（大小轮弯曲分别建项），轴用 `shaft_torsion_estimate` 与 `shaft_bending_torsion`，轴承用 `bearing_life`，平键用 `key_flat`。可先在仓库根目录运行随附教学输入，实际设计须替换为自己的完整校核 JSON，实际字段及模型条件以该技能为准：
+
+```bash
+mkdir -p out
+python gb-calc-report/scripts/calc_report.py gb-calc-report/examples/reducer_example.json -o out/check.md --json out/check-results.json
+```
+
+输出为 `out/check.md` 和 `out/check-results.json`。它不提供轴疲劳细节/刚度、轴承静载和键剪切校核；这些若为课程要求，必须按指导书另补，不能用其现有 PASS 替代。
 
 制图前读取 [build123d-gb-drawing](../build123d-gb-drawing/SKILL.md) 的实际能力和出图流程。当前它从 STEP 生成三视图 DXF/SVG 工程草图，仅有总体尺寸；装配明细栏、剖视、局部尺寸、公差、粗糙度及技术要求须继续在 CAD 中补齐并检查。若运行环境没有这两个目录或接口不符，记录缺少的技能/输入并停在相应阶段门，不编造命令或 JSON 字段，也不跳过校核后宣布完成。
 
@@ -55,10 +62,13 @@ description: 引导机械设计与制造专业学生完成单级或两级圆柱�
 在技能目录运行（Python 3.13，标准库）：
 
 ```bash
-python scripts/kinematics.py examples/single_stage_task.json -o kinematics.md --json kinematics.json
-python scripts/kinematics.py examples/single_stage_task.json -o kinematics.md --calc-skeleton calc-skeleton.json
-python scripts/kinematics.py examples/two_stage_task.json -o two-stage.md
+mkdir -p out
+python scripts/kinematics.py examples/single_stage_task.json -o out/kinematics.md --json out/kinematics.json
+python scripts/kinematics.py examples/single_stage_task.json -o out/kinematics.md --calc-skeleton out/calc-skeleton.json
+python scripts/kinematics.py examples/two_stage_task.json -o out/two-stage.md
 ```
+
+输出父目录须先创建，同名文件会覆盖。以上分别生成单级 Markdown/JSON、单级 Markdown/校核骨架、两级 Markdown；第二条会重新生成同一份 `out/kinematics.md`。
 
 退出码：0 表示已执行的数值检查通过（无 motor 时仅完成初算，仍返回0）；1 表示已生成报告但存在 FAIL；2 表示输入文件或输入格式错误。输出 JSON 包含原始 `inputs` 及 `results`；它是本技能结果文件，**不是** gb-calc-report 的校核 JSON。
 

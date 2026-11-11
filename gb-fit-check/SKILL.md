@@ -11,14 +11,15 @@ description: 需要计算孔轴配合（间隙/过盈/过渡）、极限尺寸�
 
 1. 先索取相应尺寸段和孔、轴代号的 **GB/T 1800.2 极限偏差表页**，或带书名、版次及章节的教材附录照片。照片须包含表题、尺寸段、代号、单位及偏差所在行列；不清楚的符号或数字请用户确认。无表页或明确偏差输入时停在收集数据阶段，绝不凭记忆复述 IT 值、基本偏差或补零。只获得 IT 值还不足以确定四个极限偏差。
 2. 将 ES、EI、es、ei 分别录入 JSON，或填入 [data/user_deviations.csv](data/user_deviations.csv)。记录准确出处与实际核对状态。标准数值的 `source` 写“标准号—年份 + 表/条款 + 原件/图片标识”，教材数值写“书名 + 版次 + 章节”；只写实际见到的表号、页码、链接，不能杜撰。用户自己指定的偏差写可定位的用户输入记录。缺值必须向用户索取。
-3. 在本技能目录运行：
+3. 在本技能目录运行随附的教学输入，先验证 JSON 和 CSV 两条路径：
 
    ```bash
-   python scripts/fit_check.py input.json -o report.md --json out.json
-   python scripts/fit_check.py lookup --csv data/user_deviations.csv --size 30 --hole H7 --shaft k6 -o report.md
+   mkdir -p out
+   python scripts/fit_check.py examples/fake_clearance.json -o out/report.md --json out/result.json
+   python scripts/fit_check.py lookup --csv data/user_deviations.csv --size 30 --hole DEMO --shaft DEMO -o out/lookup_report.md --json out/lookup_result.json
    ```
 
-   第二条仅在用户已录入相应数据后可用；随附示例表没有 H7/k6 数据，查不到时必须补原表，不得回退到记忆或互联网零散数值。数字统一使用十进制数或十进制字符串；脚本仅依赖标准库，偏差只接受 `µm`，公称尺寸固定为 mm。
+   输出父目录须先创建，同名输出会覆盖。第一条生成 `out/report.md` 和 `out/result.json`；第二条生成 `out/lookup_report.md` 和 `out/lookup_result.json`。实际校核时替换为自己的 JSON 或 CSV 及孔轴代号；随附示例表只有 DEMO，没有 H7/k6 数据，查不到时必须补原表，不得回退到记忆或互联网零散数值。数字统一使用十进制数或十进制字符串；脚本仅依赖标准库，偏差只接受 `µm`，公称尺寸固定为 mm。
 4. 交付原始记录、生成报告及可选结果 JSON。修改时改输入后重跑，不手改报告结果。报告列出四个偏差的出处、逐步代入、符号约定、配合类型、公差恒等检查及可选要求判定。相同输入与脚本重复运行，输出字节一致；报告不写运行时间或机器路径。
 
 任务指定现行版本为 **GB/T 1800.1—2020、GB/T 1800.2—2020**；本仓库参数出处表未提供其原文核对记录，本技能对这两项版本信息均标记 **未核对原文**。应以用户提供的适用版本及原件为准，不能据此声称已核实标准原文或符合整套标准。离线执行，不自动检索或下载偏差表。
@@ -56,10 +57,11 @@ nominal_min_exclusive,nominal_max_inclusive,code,upper_um,lower_um,source,status
 随附 [data/user_deviations.csv](data/user_deviations.csv) 只有一条人为假设行，代号 `DEMO`，来源明确注明“示例假设，非标准值”。它只演示存储格式；孔轴用同一条假设公差带是为了在一行数据下演示查表，并无配合选型含义。可运行的 CSV 示例及报告：
 
 ```bash
-python scripts/fit_check.py lookup --csv data/user_deviations.csv --size 30 --hole DEMO --shaft DEMO -o examples/lookup_report.md --json examples/lookup_result.json
+mkdir -p out
+python scripts/fit_check.py lookup --csv data/user_deviations.csv --size 30 --hole DEMO --shaft DEMO -o out/lookup_report.md --json out/lookup_result.json
 ```
 
-见 [examples/lookup_report.md](examples/lookup_report.md)。实际使用请替换演示行或另建用户表；不能把演示行改成真实代号而保留假设数字。
+在本技能目录运行，结果写入 `out/`；随附报告见 [examples/lookup_report.md](examples/lookup_report.md)。实际使用请替换演示行或另建用户表；不能把演示行改成真实代号而保留假设数字。
 
 ## 计算约定
 

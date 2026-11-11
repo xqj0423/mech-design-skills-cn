@@ -12,18 +12,19 @@ description: 已有计算结果（如 gb-calc-report 输出）需要直接生成
 1. 阅读兄弟技能 [gb-calc-report](../gb-calc-report/SKILL.md) 并运行计算，保留完整精度 JSON。以下命令从本技能目录执行；输出文件夹须事先存在：
 
    ```bash
-   python ../gb-calc-report/scripts/calc_report.py ../gb-calc-report/examples/reducer_example.json -o examples/reducer_calc_report.md --json examples/reducer_results.json
+   mkdir -p out
+   python ../gb-calc-report/scripts/calc_report.py ../gb-calc-report/examples/reducer_example.json -o out/reducer_calc_report.md --json out/reducer_results.json
    ```
 
 2. 写零件规格，通过 `from_calc` 引用校核 id 和输入/结果名。完整示例见 [reducer_part.json](examples/reducer_part.json)。已有计算尺寸禁止手工抄数；没有计算或表格依据的结构决定必须单独提供 `value/unit/source/status`，示例一律写「示例假设」。实际项目中先确认这些结构决定，缺少尺寸就索取用户输入。
 3. 运行生成器，引用解析、单位和几何一致性检查均在入口完成；检查失败不会开始建模：
 
    ```bash
-   python scripts/calc_to_part.py examples/reducer_part.json --calc examples/reducer_results.json -o out
+   python scripts/calc_to_part.py examples/reducer_part.json --calc out/reducer_results.json -o out
    ```
 
    `-o` 文件夹自动创建。全为显式尺寸/表格尺寸时可省略 `--calc`。只有用户明确接受关联校核失败并要求保留几何供诊断时才加 `--allow-fail`；该选项保留 FAIL 并在追溯单及表中标记，不豁免几何一致性检查，也不代表设计合格。
-4. 核对输出的 [尺寸来源表](examples/尺寸来源表.md)、每个 `<name>.trace.json`，检查出处、状态、关联校核及输入 SHA-256。重新计算后重新生成整个输出目录中的对应产物，不手工修改尺寸表或 STEP。
+4. 核对本次输出的 `out/尺寸来源表.md`、每个 `out/<name>.trace.json`，检查出处、状态、关联校核及输入 SHA-256；随附的 [尺寸来源表示例](examples/尺寸来源表.md) 仅供对照。重新计算后重新生成整个输出目录中的对应产物，不手工修改尺寸表或 STEP。
 5. 在 CAD 中打开 STEP，检查轴向、键槽位置、装配空间与端部形状。模型没有装配约束；平键单独输出在局部坐标原点附近，需在 CAD 中装配。
 
 ## 零件规格

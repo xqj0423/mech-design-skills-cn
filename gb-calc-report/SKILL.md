@@ -13,10 +13,11 @@ description: 在课程设计/毕业设计/工程校核需要可复核的计算�
 2. 运行脚本生成报告；需要继续处理结果时同时输出 JSON：
 
    ```bash
-   python scripts/calc_report.py input.json -o report.md --json results.json
+   mkdir -p out
+   python scripts/calc_report.py examples/reducer_example.json -o out/report.md --json out/results.json
    ```
 
-   在技能目录运行，或将脚本改为实际路径。可加 `--date 2026-11-12` 显示用户指定日期；默认不写时间和文件绝对路径，相同输入字节在相同脚本及运行环境下生成相同报告字节。输入 SHA-256 针对原始文件字节，空白变化也会改变哈希。
+   在技能目录运行，或将脚本改为实际路径。以上使用随附教学输入，生成 `out/report.md` 和 `out/results.json`；实际校核时把输入路径替换为自己的 JSON。输出父目录须事先创建，同名输出会覆盖。可加 `--date 2026-11-12` 显示用户指定日期；默认不写时间和文件绝对路径，相同输入字节在相同脚本及运行环境下生成相同报告字节。输入 SHA-256 针对原始文件字节，空白变化也会改变哈希。
    报告中的结果、许用值及代入值显示保留 4 位有效数字，利用率保留 3 位小数；输入表保留输入数值并省略末尾 `.0`。PASS/FAIL 使用未舍入值判定，`--json` 保留完整数值。
 3. 逐项处理 FAIL、WARN 及「数据来源核对清单」。FAIL 不能通过删行、圆整或修改结论消除；公式状态也是待核对项。若紧螺栓残余预紧力不大于零，报告会判 FAIL，并声明闭合接合面模型失效。允许返回未通过的完整报告供改进设计；禁止把数值 PASS 解释为所有来源已核实。
 4. 交付脚本生成的 Markdown、输入 JSON，按需附结果 JSON。**报告中的数值、公式代入、利用率和结论一律由脚本生成，禁止手工录入或修补。** 修改设计时改输入并重跑，更新公式时改脚本、公式表及相关测试后重跑。示例报告见 [examples/reducer_example_report.md](examples/reducer_example_report.md)。

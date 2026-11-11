@@ -28,18 +28,25 @@ description: 需要国标标准件尺寸或三维模型（螺纹、平键、深�
 
 ```bash
 PY=python  # 需已安装 build123d（测试版本 0.13.0）
+mkdir -p out
 "$PY" scripts/gbparts.py thread M16
 "$PY" scripts/gbparts.py key --shaft-d 38
-"$PY" scripts/gbparts.py key --shaft-d 38 --length 50 --type A --step examples/key_A_10x8x50.step
-"$PY" scripts/gbparts.py bearing 6207 --step examples/6207.step
-"$PY" scripts/gbparts.py bolt --csv data/user_hex_bolt.csv --size M12 --length 50 --step examples/示例假设_bolt_M12_L50.step
-"$PY" scripts/gbparts.py nut --csv data/user_hex_nut.csv --size M12 --step examples/示例假设_nut.step
-"$PY" scripts/gbparts.py washer --csv data/user_washer.csv --size M12 --step examples/示例假设_washer.step
+"$PY" scripts/gbparts.py key --shaft-d 38 --length 50 --type A --step out/key_A_10x8x50.step
+"$PY" scripts/gbparts.py bearing 6207 --step out/6207.step
+"$PY" scripts/gbparts.py bolt --csv data/user_hex_bolt.csv --size M12 --length 50 --step out/示例假设_bolt_M12_L50.step
+"$PY" scripts/gbparts.py nut --csv data/user_hex_nut.csv --size M12 --step out/示例假设_nut.step
+"$PY" scripts/gbparts.py washer --csv data/user_washer.csv --size M12 --step out/示例假设_washer.step
 ```
 
-`key --type` 可取 A（两端圆头）、B（方头）、C（一端圆头），默认 A。不指定 `--length` 时仅查截面；生成 STEP 必须指定长度。螺栓 `--length` 为头下长度，总高再加头高 k。螺母使用 CSV 的 d 建简化光孔，螺栓杆径也仅采用 CSV 的 d；规格名不会推导缺失尺寸。
+输出父目录须先创建；每个 STEP 旁另写同名 `.step.json`（如 `out/6207.step.json`），同名文件会覆盖。`key --type` 可取 A（两端圆头）、B（方头）、C（一端圆头），默认 A。不指定 `--length` 时仅查截面；生成 STEP 必须指定长度。螺栓 `--length` 为头下长度，总高再加头高 k。螺母使用 CSV 的 d 建简化光孔，螺栓杆径也仅采用 CSV 的 d；规格名不会推导缺失尺寸。
 
-可用 `thread M16 --csv data/user_thread.csv` 覆盖螺距表，列为 `size,pitch,source,status`；结果保留该输入的出处/状态。GB/T 196—2025 删除 d1，输出 D1（内螺纹小径）与 d3（外螺纹设计牙型小径），两者不可混用。
+显式指定螺距 CSV 的可运行示例（仍在本技能目录）：
+
+```bash
+"$PY" scripts/gbparts.py thread M16 --csv data/thread_coarse.csv
+```
+
+要覆盖螺距表，先自行建立用户 CSV，再替换 `--csv` 路径；仓库不提供 `data/user_thread.csv`。列为 `size,pitch,source,status`，结果保留该输入的出处/状态。GB/T 196—2025 删除 d1，输出 D1（内螺纹小径）与 d3（外螺纹设计牙型小径），两者不可混用。
 
 库入口为 `thread()`、`key()`、`bearing()`、`user_part()`，返回 `Part`；`part.dimensions[name]` 的 `Dimension` 含 `.value/.source/.status/.formula`，螺纹公式另有 `.formula_status`，计算结果保留输入状态。`Part.source/status` 按尺寸名汇总。`load_records()` 校验外部 CSV 并返回带 `.source/.status` 的 `DataRecord`。将这些入口产生的 `Part` 交给 `generate_step(part, path)`；不要手工构造绕过输入校验的 `Part`。
 
