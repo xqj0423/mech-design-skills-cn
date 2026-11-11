@@ -1,0 +1,29 @@
+{
+  "name": "reducer_input_shaft",
+  "segments": [
+    {
+      "length": {"value": 20, "unit": "mm", "source": "教学算例：左端轴段长度假设，非标准值", "status": "示例假设"},
+      "diameter_mm": {"value": 25, "unit": "mm", "source": "教学算例：左端轴段直径假设，未做轴承选型", "status": "示例假设"}
+    },
+    {
+      "length": {"value": 60, "unit": "mm", "source": "教学算例：键连接段长度假设，非标准值", "status": "示例假设"},
+      "diameter_mm": {"from_calc": "shaft-input-estimate.d"}
+    },
+    {
+      "length": {"value": 20, "unit": "mm", "source": "教学算例：右端轴段长度假设，非标准值", "status": "示例假设"},
+      "diameter_mm": {"value": 25, "unit": "mm", "source": "教学算例：右端轴段直径假设，未做轴承选型", "status": "示例假设"}
+    }
+  ],
+  "keyways": [
+    {
+      "segment_index": 1,
+      "key_type": "A",
+      "b": {"from_calc": "key-input.b"},
+      "h": {"from_calc": "key-input.h"},
+      "t1": {"from_key_table": true},
+      "length": {"from_calc": "key-input.L"}
+    }
+  ],
+  "chamfer": {"value": 1, "unit": "mm", "source": "教学算例：两端等边倒角假设，非标准值", "status": "示例假设"},
+  "use_key_length_series": true
+}
