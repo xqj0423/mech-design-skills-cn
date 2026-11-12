@@ -35,6 +35,13 @@ def test_doc_commands(skill, tmp_path):
               "--calc", str(tmp_path / "reducer_results.json"), "-o", str(tmp_path)],
              ["reducer_input_shaft.step", "reducer_input_shaft_key_1.step",
               "reducer_input_shaft.trace.json", "reducer_input_shaft_key_1.trace.json", "尺寸来源表.md"]),
+            (["scripts/calc_to_part.py", "examples/reducer_pinion.json",
+              "--calc", "examples/reducer_results.json", "-o", str(tmp_path / "pinion")],
+             ["pinion/reducer_pinion.step", "pinion/reducer_pinion.trace.json", "pinion/尺寸来源表.md"]),
+            (["scripts/calc_to_part.py", "examples/reducer_bearing_housing.json",
+              "--calc", "examples/reducer_results.json", "-o", str(tmp_path / "bearing_housing")],
+             ["bearing_housing/reducer_bearing_housing.step",
+              "bearing_housing/reducer_bearing_housing.trace.json", "bearing_housing/尺寸来源表.md"]),
         ],
         "gb-standard-parts": [
             (["scripts/gbparts.py", "key", "--shaft-d", "38", "--length", "50", "--type", "A",

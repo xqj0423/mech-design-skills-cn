@@ -1,0 +1,168 @@
+{
+  "script_version": "1.1.0",
+  "part_type": "bearing_housing",
+  "part": "reducer_bearing_housing",
+  "step": "reducer_bearing_housing.step",
+  "spec": "../reducer_bearing_housing.json",
+  "spec_sha256": "ee86304d25e5501d23cc51cfa7322828a1dffb28cb3d24d52968556aa8824469",
+  "calc": "../reducer_results.json",
+  "calc_results_sha256": "fa0520f697f09ccfd23e8b1ba5a2a4c68f09cef300c981a15a0dc0598ae72f95",
+  "calc_input_sha256": "ca8a3eefbd5803f691d8ecb4bd98f674c82beb4e36b3b9712ca545b664a0efe4",
+  "calc_script_version": "1.0.0",
+  "linked_checks": {
+    "shaft-input-estimate": {
+      "status": "PASS",
+      "allow_fail": false,
+      "warnings": [
+        "采用 Wt≈0.2d³ 的教学估算，未自动计入键槽、弯矩和结构修正。",
+        "输入来源待核对：P、n、tau_allow、d",
+        "公式来源：濮良贵、陈国定、吴立言《机械设计》第九版第 15 章；未核对原文。PASS 只表示给定输入下通过本项判据。"
+      ]
+    }
+  },
+  "warnings": [],
+  "tables": {
+    "bearings_gbt276.csv": "ae6f4dd053c2a850dc4c50e013456b12b60fe36505acad58e52656d56fb07723"
+  },
+  "bearing": "6206",
+  "axis_convention": "座孔轴沿 +Z；底板居中于 XY，z=0 至 base_thickness；凸台高为板面以上高度；座孔贯穿底板及凸台；四安装孔仅贯穿底板。",
+  "dimensions": {
+    "bearing.d": {
+      "value": 30.0,
+      "unit": "mm",
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "origin": {
+        "kind": "table",
+        "file": "bearings_gbt276.csv",
+        "row": 3,
+        "column": "d",
+        "size": "6206"
+      },
+      "length_series": null
+    },
+    "bearing.D": {
+      "value": 62.0,
+      "unit": "mm",
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "origin": {
+        "kind": "table",
+        "file": "bearings_gbt276.csv",
+        "row": 3,
+        "column": "D",
+        "size": "6206"
+      },
+      "length_series": null
+    },
+    "bearing.B": {
+      "value": 16.0,
+      "unit": "mm",
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3",
+      "status": "已核对（公开复现表）",
+      "origin": {
+        "kind": "table",
+        "file": "bearings_gbt276.csv",
+        "row": 3,
+        "column": "B",
+        "size": "6206"
+      },
+      "length_series": null
+    },
+    "shaft_d": {
+      "value": 30.0,
+      "unit": "mm",
+      "source": "教学算例：高速轴选用直径假设，未计键槽修正",
+      "status": "示例假设",
+      "origin": {
+        "kind": "calc",
+        "check_id": "shaft-input-estimate",
+        "name": "d"
+      },
+      "length_series": null
+    },
+    "base_length": {
+      "value": 140.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "base_width": {
+      "value": 110.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "base_thickness": {
+      "value": 12.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "boss_od": {
+      "value": 80.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "boss_height": {
+      "value": 20.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "mount_hole_d": {
+      "value": 10.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "mount_inset": {
+      "value": 15.0,
+      "unit": "mm",
+      "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+      "status": "示例假设",
+      "origin": {
+        "kind": "user"
+      },
+      "length_series": null
+    },
+    "seat_bore": {
+      "value": 62.0,
+      "unit": "mm",
+      "source": "GB/T 276 62系列外形尺寸公开表（年版及表号未重核）；参数出处表§3；座孔名义直径取轴承外径 D",
+      "status": "已核对（公开复现表）",
+      "origin": {
+        "kind": "derived",
+        "inputs": [
+          "bearing.D"
+        ]
+      },
+      "length_series": null
+    }
+  }
+}

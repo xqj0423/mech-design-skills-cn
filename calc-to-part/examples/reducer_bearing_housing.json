@@ -1,0 +1,52 @@
+{
+  "name": "reducer_bearing_housing",
+  "part_type": "bearing_housing",
+  "bearing": {
+    "from_bearing_table": "6206"
+  },
+  "shaft_d": {
+    "from_calc": "shaft-input-estimate.d"
+  },
+  "base_length": {
+    "value": 140,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "base_width": {
+    "value": 110,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "base_thickness": {
+    "value": 12,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "boss_od": {
+    "value": 80,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "boss_height": {
+    "value": 20,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "mount_hole_d": {
+    "value": 10,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  },
+  "mount_inset": {
+    "value": 15,
+    "unit": "mm",
+    "source": "教学算例：轴承座结构尺寸假设，非标准座尺寸",
+    "status": "示例假设"
+  }
+}

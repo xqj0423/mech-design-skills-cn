@@ -1,0 +1,31 @@
+{
+  "name": "reducer_pinion",
+  "part_type": "spur_gear",
+  "module": {
+    "from_calc": "gear-bending-pinion.m"
+  },
+  "pitch_diameter": {
+    "from_calc": "gear-contact.d1"
+  },
+  "face_width": {
+    "from_calc": "gear-bending-pinion.b"
+  },
+  "bore": {
+    "from_calc": "shaft-input-estimate.d"
+  },
+  "pressure_angle_deg": {
+    "value": 20,
+    "unit": "deg",
+    "source": "教学常用压力角假设，未对照 GB/T 1356 原文",
+    "status": "示例假设"
+  },
+  "keyway": {
+    "key_type": "A",
+    "b": {
+      "from_calc": "key-input.b"
+    },
+    "t2": {
+      "from_key_table": true
+    }
+  }
+}
