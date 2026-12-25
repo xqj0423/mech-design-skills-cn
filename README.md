@@ -2,6 +2,8 @@
 
 面向中文机械类学生（机械设计与制造等专业）的 Agent Skills 合集。相较于只处理单个机械元件的技能，本仓库补齐计算说明书、尺寸来源追踪、参数化零件和工程草图之间的文件衔接，帮助学生保留可复算、可追溯的设计过程。
 
+**English summary.** A suite of six traceable mechanical design Agent Skills (`gb-calc-report`, `gb-fit-check`, `gb-standard-parts`, `calc-to-part`, `build123d-gb-drawing`, `reducer-course-design`) connecting verifiable engineering calculation reports, tolerance/fit checks, `build123d` parametric STEP generation with SHA-256 input traceability, and first-angle DXF/SVG engineering drawings.
+
 每个技能采用标准目录格式：`SKILL.md` 含 `name`、`description` 的 YAML frontmatter，另按需提供 `scripts/`、`references/`、`examples/` 和 `tests/`。
 
 ## 技能
@@ -26,7 +28,10 @@
 - 脚本语言与标准库 API 要求 Python **3.11+**（校核脚本使用 `math.cbrt`）；完整链路及全部测试在 **Python 3.13** 环境验证，其他解释器与依赖组合未逐一验证。
 - `gb-calc-report`、`reducer-course-design`、`gb-fit-check` 的运行脚本只需 Python 标准库。
 - `calc-to-part` 和 `gb-standard-parts` 的 STEP 建模需 **build123d**，已测试版本 **0.13.0**；标准件只查表时不需要加载建模库。
-- `build123d-gb-drawing` 需 **build123d 0.13.0** 和 **ezdxf**；全部测试另需 **pytest**。使用已准备好的依赖环境，运行脚本不会安装依赖。
+- `build123d-gb-drawing` 需 **build123d 0.13.0** 和 **ezdxf**；全部测试另需 **pytest**。可通过根目录依赖文件一键安装：
+  ```bash
+  pip install -r requirements.txt
+  ```
 
 ## 端到端用法
 
