@@ -195,7 +195,15 @@ def main(argv=None):
     parser.add_argument("-o", required=True, help="输出中文 Markdown")
     parser.add_argument("--json", help="另存可复算 JSON（十进制数以字符串保存）")
     args = parser.parse_args(argv)
+    source = args.csv if args.input == "lookup" else args.input
+    paths = [Path(name) for name in (source, args.o, args.json) if name is not None]
     try:
+        for i, path in enumerate(paths):
+            for other in paths[:i]:
+                if path.resolve() == other.resolve() or (
+                    path.exists() and other.exists() and path.samefile(other)
+                ):
+                    parser.error("输入和输出须为不同文件 (use different files)")
         if args.input == "lookup":
             if not all((args.csv, args.size, args.hole, args.shaft)):
                 raise ValueError("lookup 必须提供 --csv、--size、--hole、--shaft")

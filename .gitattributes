@@ -1,0 +1,4 @@
+gb-fit-check/examples/*.md text eol=lf
+gb-calc-report/examples/*.json text eol=lf
+gb-calc-report/examples/*.md text eol=lf
+*.sh text eol=lf

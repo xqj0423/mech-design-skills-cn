@@ -266,3 +266,25 @@ def test_validation_does_not_modify_input():
     previous = copy.deepcopy(raw)
     FIT.validate_input(raw)
     assert raw == previous
+
+
+@pytest.mark.parametrize("collision", ["input-md", "input-json", "md-json", "csv-md"])
+def test_cli_refuses_overlapping_paths(tmp_path, collision, capsys):
+    src = tmp_path / "input.json"
+    original = json.dumps(input_record()).encode()
+    if collision == "csv-md":
+        original = (ROOT / "data" / "user_deviations.csv").read_bytes()
+    src.write_bytes(original)
+    report = tmp_path / "report.md"
+    output = tmp_path / "output.json"
+    args = [str(src)]
+    if collision == "csv-md":
+        args = ["lookup", "--csv", str(src), "--hole", "DEMO", "--shaft", "DEMO", "--size", "30"]
+    md = src if collision in ("input-md", "csv-md") else report
+    dst = {"input-json": src, "md-json": report}.get(collision, output)
+    with pytest.raises(SystemExit) as error:
+        FIT.main([*args, "-o", str(md), "--json", str(dst)])
+    assert error.value.code == 2
+    assert "different files" in capsys.readouterr().err
+    assert src.read_bytes() == original
+    assert not report.exists() and not output.exists()

@@ -6,6 +6,19 @@
 
 每个技能采用标准目录格式：`SKILL.md` 含 `name`、`description` 的 YAML frontmatter，另按需提供 `scripts/`、`references/`、`examples/` 和 `tests/`。
 
+## Try it · Verify the teaching example
+
+Run from the repository root with Python 3.12. This calculation needs no AI service or CAD installation.
+
+```bash
+python gb-calc-report/scripts/calc_report.py gb-calc-report/examples/reducer_example.json -o report.md --json results.json
+python -c "import hashlib,json,pathlib; p=pathlib.Path; d=json.loads(p('results.json').read_bytes()); print(d['input_sha256']==hashlib.sha256(p('gb-calc-report/examples/reducer_example.json').read_bytes()).hexdigest())"
+```
+
+Expect 8/8 numerical checks and `True` for input integrity. Review warnings before reusing the assumptions.
+
+教学假设算例的数值通过不代表工程合规。Windows 跑完整测试时需将 Git Bash 的 bin 目录加入 PATH。跨盘输出时，calc-to-part 追溯单仅保留输入文件名及其哈希，核对时按哈希确认来源。
+
 ## 技能
 
 | Skill | 用途 | 状态 |

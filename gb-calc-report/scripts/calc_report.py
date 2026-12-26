@@ -359,7 +359,7 @@ def main(argv=None):
         results = calculate(data)
         digest = hashlib.sha256(raw).hexdigest()
         report = render(data, results, digest, args.date)
-        args.o.write_text(report, encoding="utf-8")
+        args.o.write_bytes(report.encode("utf-8"))
         if args.json:
             output = dict(script_version=VERSION, input_sha256=digest, input=data, results=results)
             if args.date is not None:

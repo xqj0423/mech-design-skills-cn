@@ -500,6 +500,13 @@ def write_outputs(part, models, outdir, provenance):
     (outdir / "尺寸来源表.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def trace_path(source, output):
+    """Use portable separators and avoid absolute paths across Windows drives."""
+    if source.absolute().drive.casefold() != output.absolute().drive.casefold():
+        return source.name
+    return Path(os.path.relpath(source, output)).as_posix()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec", type=Path)
@@ -511,8 +518,8 @@ def main(argv=None):
         raw = args.spec.read_bytes()
         calc_raw = args.calc.read_bytes() if args.calc else None
         part = resolve(json.loads(raw), json.loads(calc_raw) if calc_raw is not None else None, args.allow_fail)
-        provenance = dict(spec=os.path.relpath(args.spec, args.o), spec_sha256=hashlib.sha256(raw).hexdigest(),
-                          calc=os.path.relpath(args.calc, args.o) if args.calc else None,
+        provenance = dict(spec=trace_path(args.spec, args.o), spec_sha256=hashlib.sha256(raw).hexdigest(),
+                          calc=trace_path(args.calc, args.o) if args.calc else None,
                           calc_results_sha256=hashlib.sha256(calc_raw).hexdigest() if calc_raw is not None else None)
         models = build_models(part)
         write_outputs(part, models, args.o, provenance)

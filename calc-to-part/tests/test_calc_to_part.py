@@ -227,3 +227,8 @@ def test_cli_step_and_trace(data, tmp_path):
         assert trace["dimensions"]["keyways[0].length"]["length_series"]["row"] == 16
     text = (outdir / "尺寸来源表.md").read_text(encoding="utf-8")
     assert "FAIL" in text and calc["input_sha256"] in text and "GB/T 1095—2003" in text
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows drive paths")
+def test_trace_across_drives_omits_local_directories():
+    assert ctp.trace_path(Path("C:/private/part.json"), Path("D:/out")) == "part.json"
